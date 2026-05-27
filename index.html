@@ -128,17 +128,6 @@
 </head>
 <body>
 
-<!-- Pop-up de Orientação Mobile -->
-<div id="orientation-popup" class="fixed inset-0 z-[9999] bg-[#030508]/95 backdrop-blur-md flex items-center justify-center px-6 lg:hidden transition-opacity duration-300">
-    <div class="bg-[#0b0f16] border border-amber-500/30 p-8 rounded-3xl text-center shadow-[0_0_50px_rgba(251,191,36,0.15)] max-w-sm w-full transform transition-transform duration-300">
-        <i class="fa-solid fa-mobile-screen text-5xl text-amber-500 mb-6 animate-pulse rotate-90"></i>
-        <p class="text-slate-300 text-base leading-relaxed mb-8">Vire seu celular na horizontal para ter facilidade na demonstração.</p>
-        <button onclick="document.getElementById('orientation-popup').style.opacity='0'; setTimeout(() => document.getElementById('orientation-popup').style.display='none', 300);" class="w-full bg-amber-500 text-black font-bold py-3.5 px-6 rounded-full hover:bg-amber-400 hover:scale-105 transition-all text-sm uppercase tracking-wider shadow-lg shadow-amber-500/20">
-            Entendi, Continuar
-        </button>
-    </div>
-</div>
-
 <div class="mouse-glow" id="glow"></div>
 
 <!-- HERO -->
@@ -160,16 +149,7 @@
         <!-- PRODUTOS DO SITE (DIVERSOS NICHOS) -->
         <div class="lg:col-span-5 space-y-3">
             
-            <!-- PRODUTO 1: ENERGIA SOLAR -->
-            <button onclick="startFlow('solar', 'Projeto de Energia Solar Fotovoltaica', 'Especificações: Sistema On-Grid residencial ou comercial. Redução de até 95% na conta de luz.')" class="w-full text-left bg-slate-900 border border-slate-800 p-4 rounded-xl hover:border-amber-500 transition-all flex justify-between items-center group">
-                <div>
-                    <h5 class="font-bold text-slate-100 group-hover:text-amber-400 text-sm">Energia Solar (Integradores)</h5>
-                    <span class="text-[11px] text-slate-500">Projetos Fotovoltaicos</span>
-                </div>
-                <i class="fa-solid fa-chevron-right text-slate-600 group-hover:text-amber-400 group-hover:translate-x-1 transition-all"></i>
-            </button>
-
-            <!-- PRODUTO 2: VAREJO / MATERIAIS DE CONSTRUÇÃO -->
+            <!-- PRODUTO 1: VAREJO / MATERIAIS DE CONSTRUÇÃO -->
             <button onclick="startFlow('construcao', 'Materiais de Construção & Acabamentos', 'Especificações: Orçamento de cimento, argamassa, porcelanatos e tintas para obra.')" class="w-full text-left bg-slate-900 border border-slate-800 p-4 rounded-xl hover:border-amber-500 transition-all flex justify-between items-center group">
                 <div>
                     <h5 class="font-bold text-slate-100 group-hover:text-amber-400 text-sm">Material de Construção (Varejo)</h5>
@@ -178,16 +158,7 @@
                 <i class="fa-solid fa-chevron-right text-slate-600 group-hover:text-amber-400 group-hover:translate-x-1 transition-all"></i>
             </button>
 
-            <!-- PRODUTO 3: FÁBRICA / CALÇADOS -->
-            <button onclick="startFlow('calcados', 'Catálogo Atacadista de Calçados', 'Especificações: Pedidos em lote para revendedores, lojistas e distribuidores.')" class="w-full text-left bg-slate-900 border border-slate-800 p-4 rounded-xl hover:border-amber-500 transition-all flex justify-between items-center group">
-                <div>
-                    <h5 class="font-bold text-slate-100 group-hover:text-amber-400 text-sm">Fábrica de Calçados (Indústria)</h5>
-                    <span class="text-[11px] text-slate-500">Atendimento a Revendedores e Lojas</span>
-                </div>
-                <i class="fa-solid fa-chevron-right text-slate-600 group-hover:text-amber-400 group-hover:translate-x-1 transition-all"></i>
-            </button>
-
-            <!-- PRODUTO 4: SERVIÇOS PREMIUM (TELHADOS/IMPERMEABILIZAÇÃO) -->
+            <!-- PRODUTO 2: SERVIÇOS PREMIUM (TELHADOS/IMPERMEABILIZAÇÃO) -->
             <button onclick="startFlow('premium', 'Serviços Premium', 'Especificações: Manutenção de rufos, telhados embutidos e impermeabilização.')" class="w-full text-left bg-slate-900 border border-slate-800 p-4 rounded-xl hover:border-amber-500 transition-all flex justify-between items-center group">
                 <div>
                     <h5 class="font-bold text-slate-100 group-hover:text-amber-400 text-sm">Serviços Premium (Telhados)</h5>
@@ -1469,100 +1440,6 @@
             return;
         }
 
-        // NOVO FLUXO ESPECÍFICO PARA FÁBRICA DE CALÇADOS
-        if (key === 'calcados') {
-            chatBody.innerHTML = `
-                <div class="text-center text-[10px] text-slate-500 my-2 bg-slate-950 py-1 px-3 rounded-md w-fit mx-auto">
-                    Lead solicitou o catálogo no site
-                </div>
-                <div class="msg sent opacity-0" id="msg-sent-lead-calcados">
-                    Olá! Gostaria de falar sobre <b>${productName}</b>.<br><br><span class="text-[10px] text-gray-300">${spec}</span>
-                </div>
-                <div class="msg received hidden" id="msg-typing-c1">
-                    <span class="animate-pulse">Digitando...</span>
-                </div>
-            `;
-            
-            setTimeout(() => document.getElementById('msg-sent-lead-calcados').classList.remove('opacity-0'), 300);
-            setTimeout(() => document.getElementById('msg-typing-c1').classList.remove('hidden'), 1500);
-            
-            // Passo 2: IA envia catálogo e pede identificação
-            setTimeout(() => {
-                document.getElementById('msg-typing-c1').classList.add('hidden');
-                chatBody.innerHTML += `
-                    <div class="msg received">
-                        Olá! Aqui está o nosso catálogo de produtos completo! 👞👠<br>
-                        <div class="bg-slate-800 p-2 rounded-lg flex items-center gap-2 mt-2 mb-2 border border-slate-700 cursor-pointer">
-                            <i class="fa-solid fa-file-pdf text-red-400 text-2xl"></i>
-                            <div class="leading-tight">
-                                <span class="text-xs font-bold text-white block">Catalogo_Atacado.pdf</span>
-                                <span class="text-[9px] text-slate-400">4.2 MB</span>
-                            </div>
-                        </div>
-                        Para eu direcionar o seu atendimento, por favor, com quem estou falando e qual a sua empresa?
-                    </div>
-                `;
-                chatBody.scrollTop = chatBody.scrollHeight;
-                
-                // Passo 3: Lead responde texto (Sr Osvaldo)
-                setTimeout(() => {
-                    chatBody.innerHTML += `<div class="msg sent">Sou o Sr Osvaldo, da Cecilias Moda.</div>`;
-                    chatBody.scrollTop = chatBody.scrollHeight;
-
-                    // Passo 4: Lead envia áudio logo em seguida
-                    setTimeout(() => {
-                        chatBody.innerHTML += `
-                            <div class="msg sent">
-                                <div class="flex items-center gap-2">
-                                    <i class="fa-solid fa-play text-slate-700 bg-white p-1.5 rounded-full text-[10px]"></i>
-                                    <div class="flex gap-[2px] items-end h-3 opacity-80">
-                                        <div class="w-[3px] h-1 bg-white rounded-full"></div>
-                                        <div class="w-[3px] h-2 bg-white rounded-full"></div>
-                                        <div class="w-[3px] h-3 bg-white rounded-full"></div>
-                                        <div class="w-[3px] h-2 bg-white rounded-full"></div>
-                                        <div class="w-[3px] h-1 bg-white rounded-full"></div>
-                                        <div class="w-[3px] h-3 bg-white rounded-full"></div>
-                                        <div class="w-[3px] h-1 bg-white rounded-full"></div>
-                                    </div>
-                                    <span class="text-[9px] text-slate-200 ml-1">0:12</span>
-                                </div>
-                            </div>
-                        `;
-                        chatBody.scrollTop = chatBody.scrollHeight;
-                        
-                        chatBody.innerHTML += `<div class="msg received hidden" id="msg-typing-c2"><span class="animate-pulse">Ouvindo áudio...</span></div>`;
-                        setTimeout(() => document.getElementById('msg-typing-c2').classList.remove('hidden'), 1000);
-
-                        // Passo 5: IA responde baseada no áudio e pede horário
-                        setTimeout(() => {
-                            document.getElementById('msg-typing-c2').classList.add('hidden');
-                            
-                            opt1 = "09:30";
-                            opt2 = "14:30";
-
-                            chatBody.innerHTML += `
-                                <div class="msg received">
-                                    Vendemos no atacado, existe um pedido mínimo, e isso será conversado com o consultor.<br><br>
-                                    Qual o melhor horário para voce? Segue a agenda.
-                                </div>
-                                <div class="text-center text-[10px] text-amber-500 my-2 bg-slate-950 py-1.5 px-3 rounded-md w-fit mx-auto border border-amber-500/10">
-                                    ✓ IA ouviu o áudio e preparou o lead B2B para o consultor.
-                                </div>
-                            `;
-                            
-                            document.getElementById('btn-opt1').textContent = opt1;
-                            document.getElementById('btn-opt2').textContent = opt2;
-                            chatActions.classList.remove('hidden');
-                            chatBody.scrollTop = chatBody.scrollHeight;
-                        }, 3500);
-                    }, 1500);
-                }, 3000);
-            }, 3000);
-            
-            // Retorna para não executar o fluxo padrão
-            return;
-        }
-
         // --- FLUXO PADRÃO (Para os outros botões) ---
 
         // Renderiza mensagem de entrada do lead, com specs limpas e automáticas do site
@@ -1624,13 +1501,7 @@
 
         const leadReply = document.createElement('div');
         leadReply.className = "msg sent";
-        
-        if (currentFlowKey === 'calcados') {
-            leadReply.innerHTML = `Pode ser <b>${selectedTime}</b>.`;
-        } else {
-            leadReply.innerHTML = `Pode ser <b>${selectedTime}</b>. Vou enviar os detalhes aqui.`;
-        }
-        
+        leadReply.innerHTML = `Pode ser <b>${selectedTime}</b>. Vou enviar os detalhes aqui.`;
         chatBody.appendChild(leadReply);
 
         const typing = document.createElement('div');
@@ -1644,28 +1515,16 @@
             chatBody.removeChild(typing);
             const iaConfirm = document.createElement('div');
             iaConfirm.className = "msg received";
-            
-            if (currentFlowKey === 'calcados') {
-                iaConfirm.innerHTML = `
-                    Obrigado. O nosso consultor irá entrar em contato com você no horário predefinido e com 15 minutos de antecedência eu enviarei para você um lembrete, Até já Sr Osvaldo
-                `;
-            } else {
-                iaConfirm.innerHTML = `
-                    Perfeito! Reservado para <b>${selectedTime}</b>. 📅<br><br>
-                    Pode enviar as informações aqui. Nosso time comercial vai avaliar os dados e falará com você nesse horário para avançarmos no negócio.<br><br>
-                    Muito obrigado e até logo! ✨
-                `;
-            }
+            iaConfirm.innerHTML = `
+                Perfeito! Reservado para <b>${selectedTime}</b>. 📅<br><br>
+                Pode enviar as informações aqui. Nosso time comercial vai avaliar os dados e falará com você nesse horário para avançarmos no negócio.<br><br>
+                Muito obrigado e até logo! ✨
+            `;
             chatBody.appendChild(iaConfirm);
             
             const systemLog = document.createElement('div');
             systemLog.className = "text-center text-[10px] text-green-500 my-2 bg-slate-950 py-1.5 px-3 rounded-md w-fit mx-auto border border-green-500/10";
-            
-            if (currentFlowKey === 'calcados') {
-                systemLog.textContent = `✓ Agendado para ${selectedTime} e lembrete configurado.`;
-            } else {
-                systemLog.textContent = `✓ Qualificado! Lead transferido ao CRM e Reunião Agendada.`;
-            }
+            systemLog.textContent = `✓ Qualificado! Lead transferido ao CRM e Reunião Agendada.`;
             chatBody.appendChild(systemLog);
 
             chatBody.scrollTop = chatBody.scrollHeight;
@@ -1675,11 +1534,6 @@
 
 </body>
 </html>
-
-
-
-
-
 
 
 ```
